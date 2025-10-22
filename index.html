@@ -1,0 +1,1580 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EON Coffee Shop — Single HTML Conversion</title>
+
+  <!-- Bootstrap & Font Awesome (used by original React code) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- App.css content (inlined) -->
+  <style>
+/* Global Styles */
+.App {
+  min-height: 100vh;
+  background-color: #1a1a1a;
+  color: white;
+}
+
+/* Header Styles */
+.header {
+  background-color: white;
+  padding: 15px 30px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.header h1 {
+  color: #1a1a1a;
+  font-size: 1.8rem;
+  margin: 0 0 10px;
+  font-family: 'Pacifico', cursive;
+}
+
+.nav {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.nav a {
+  color: #1a1a1a;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color 0.3s;
+  padding: 8px 16px;
+  border-radius: 4px;
+}
+
+.nav a:hover {
+  color: #ffb84d;
+  background-color: rgba(255, 184, 77, 0.1);
+}
+
+.nav a.active {
+  color: #ffb84d;
+  background-color: rgba(255, 184, 77, 0.1);
+}
+
+/* Hero Section */
+.hero {
+  height: 60vh;
+  background: url('https://images.pexels.com/photos/175711/pexels-photo-175711.jpeg?cs=srgb&dl=pexels-conojeghuo-175711.jpg&fm=jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.hero h2 {
+  font-size: 3rem;
+  color: #ffb84d;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  margin-bottom: 20px;
+}
+
+.hero p {
+  max-width: 600px;
+  margin-top: 10px;
+  color: #ddd;
+  font-size: 1.2rem;
+}
+
+/* Section Styles */
+.section {
+  padding: 50px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.section-title {
+  color: #ffb84d;
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+}
+
+/* Features */
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  text-align: center;
+  justify-content: center;
+}
+
+.feature {
+  background: #262626;
+  padding: 20px;
+  border-radius: 12px;
+  flex: 1 1 300px;
+  box-shadow: 0 4px 10px rgba(255, 184, 77, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(255, 184, 77, 0.2);
+}
+
+.feature img {
+  width: 60px;
+  margin-bottom: 15px;
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.placeholder-image {
+  width: 100%;
+  height: 200px;
+  background: #262626;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffb84d;
+  border: 2px dashed #ffb84d;
+}
+
+.placeholder-image i {
+  margin-bottom: 10px;
+}
+
+.placeholder-image p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+/* Call to Action */
+.cta {
+  text-align: center;
+  background: #262626;
+  padding: 40px 20px;
+  border-radius: 12px;
+  margin: 40px 0;
+}
+
+.btn {
+  background: #ffb84d;
+  color: #1a1a1a;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 20px;
+  font-weight: bold;
+  transition: background 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #ffc966;
+  color: #1a1a1a;
+}
+
+/* Footer */
+.footer {
+  background-color: #111;
+  padding: 20px;
+  text-align: center;
+  color: #ccc;
+  margin-top: 30px;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-overlay.show {
+  display: flex;
+}
+
+.modal-content {
+  background: #262626;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  color: white;
+}
+
+.close-btn {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #ffb84d;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.close-btn:hover {
+  color: #ffc966;
+}
+
+/* Auth Modal Styles */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: #ffb84d;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background: #333;
+  color: white;
+  font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #ffb84d;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  background: #ffb84d;
+  color: #1a1a1a;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: #ffc966;
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  color: #ff6b6b;
+  text-align: center;
+  margin: 10px 0;
+  padding: 10px;
+  background: rgba(255, 107, 107, 0.1);
+  border-radius: 6px;
+}
+
+.register-description {
+  text-align: center;
+  color: #ccc;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+/* Header Auth Styles */
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.welcome-text {
+  color: #ffb84d;
+  font-weight: bold;
+}
+
+.logout-btn {
+  background: #b22222;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.logout-btn:hover {
+  background: #7a0000;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+/* Menu Styles */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.menu-item {
+  background: #262626;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(255, 184, 77, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.menu-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(255, 184, 77, 0.2);
+}
+
+.menu-item-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.menu-item-content {
+  padding: 20px;
+}
+
+.menu-item-name {
+  color: #ffb84d;
+  margin: 0 0 10px 0;
+  font-size: 1.2rem;
+}
+
+.menu-item-description {
+  color: #ccc;
+  margin: 0 0 15px 0;
+  line-height: 1.4;
+}
+
+.menu-item-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-item-price {
+  color: #ffb84d;
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.order-btn {
+  background: #ffb84d;
+  color: #1a1a1a;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.order-btn:hover {
+  background: #ffc966;
+}
+
+/* Order Modal Styles */
+.order-modal-content {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.order-item-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+.order-price {
+  color: #ffb84d;
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.quantity-selector {
+  margin: 20px 0;
+}
+
+.quantity-selector label {
+  display: block;
+  margin-bottom: 10px;
+  color: #ffb84d;
+  font-weight: bold;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.quantity-btn {
+  background: #ffb84d;
+  color: #1a1a1a;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.2rem;
+  transition: background 0.3s;
+}
+
+.quantity-btn:hover {
+  background: #ffc966;
+}
+
+.quantity-display {
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+  min-width: 30px;
+  text-align: center;
+}
+
+.total-price {
+  color: #ffb84d;
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.btn-secondary {
+  background: #666;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-secondary:hover {
+  background: #777;
+}
+
+.btn-primary {
+  background: #ffb84d;
+  color: #1a1a1a;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-primary:hover {
+  background: #ffc966;
+}
+
+/* Loading Styles */
+.loading-container {
+  text-align: center;
+  padding: 50px;
+  color: #ccc;
+}
+
+.spinner {
+  border: 4px solid #333;
+  border-top: 4px solid #ffb84d;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hero h2 {
+    font-size: 2rem;
+  }
+  
+  .nav {
+    gap: 15px;
+  }
+  
+  .nav a {
+    font-size: 0.9rem;
+    padding: 6px 12px;
+  }
+  
+  .section {
+    padding: 30px 15px;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .user-section {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .auth-buttons {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    height: 60vh;
+  }
+  
+  .hero h2 {
+    font-size: 1.5rem;
+  }
+  
+  .nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .modal-content {
+    width: 95%;
+    padding: 20px;
+  }
+}
+  </style>
+</head>
+<body class="App">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content container">
+      <div class="d-flex justify-content-between align-items-center w-100" style="gap:20px;">
+        <h1 class="m-0">EON Coffee Shop</h1>
+        <nav class="nav" id="main-nav">
+          <a href="#/" data-route="/" class="nav-link">Home</a>
+          <a href="#/menu" data-route="menu" class="nav-link">Menu</a>
+          <a href="#/about" data-route="about" class="nav-link">About Us</a>
+          <a href="#/contact" data-route="contact" class="nav-link">Contact</a>
+          <a href="#/free-wall" data-route="free-wall" class="nav-link">Free Wall</a>
+        </nav>
+
+        <div id="header-actions" class="user-section">
+          <!-- will be filled by JS: login/register or user welcome + logout -->
+          <div class="auth-buttons" id="auth-buttons">
+            <button class="btn btn-outline-primary" id="open-login">Login</button>
+            <button class="btn btn-primary" id="open-register">Register</button>
+          </div>
+          <div class="user-section d-none" id="user-section">
+            <span class="welcome-text" id="welcome-text"></span>
+            <button class="btn logout-btn" id="logout-btn">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main container for sections -->
+  <main id="app-root">
+
+    <!-- HOME -->
+    <section id="home-section" class="hero-section">
+      <div class="hero">
+        <div>
+          <h2>Brewing Happiness, One Cup at a Time</h2>
+          <p>Welcome to EON Coffee Shop — where premium beans meet expert brewing in a cozy, inviting space.</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title">Why Choose EON Coffee Shop?</h2>
+        <div class="features container">
+          <div class="feature">
+            <i class="fas fa-seedling fa-3x text-accent mb-3" style="color:#ffb84d"></i>
+            <h3>Freshly Roasted Beans</h3>
+            <p>We source the best coffee beans and roast them to perfection for the ultimate flavor.</p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-user-tie fa-3x text-accent mb-3" style="color:#ffb84d"></i>
+            <h3>Expert Baristas</h3>
+            <p>Our skilled baristas craft every cup with precision and passion.</p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-home fa-3x text-accent mb-3" style="color:#ffb84d"></i>
+            <h3>Cozy Ambience</h3>
+            <p>Relax in our warm and welcoming space, perfect for any occasion.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section cta">
+        <h2>Visit Us Today</h2>
+        <p>Experience the rich aroma and taste of EON Coffee Shop in person or order online for quick delivery.</p>
+        <button class="btn" data-route="menu" id="cta-order-now">Order Now</button>
+      </section>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu-section" class="d-none">
+      <div class="hero" style="height:220px; background-image: none; background-color:#111;">
+        <div>
+          <h2 style="font-size:2rem">Our Premium Menu</h2>
+          <p>Discover our carefully crafted selection of coffee, beverages, and pastries.</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <div id="menu-categories" class="d-flex justify-content-center flex-wrap gap-3 mb-4"></div>
+
+        <div id="menu-loading" class="loading-container">
+          <div class="spinner"></div>
+          <p>Loading menu items...</p>
+        </div>
+
+        <div id="menu-empty" class="text-center py-5 d-none">
+          <i class="fas fa-coffee fa-3x text-accent mb-3" style="color:#ffb84d"></i>
+          <h4 class="text-accent">No menu items found</h4>
+          <p class="text-white-50">No items found in the selected category.</p>
+          <button class="btn btn-primary mt-3" id="retry-menu"><i class="fas fa-refresh me-2"></i>Retry Loading Menu</button>
+        </div>
+
+        <div id="menu-grid" class="menu-grid"></div>
+      </section>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about-section" class="d-none">
+      <div class="hero" style="height:220px; background-image: none; background-color:#111;">
+        <div>
+          <h2 style="font-size:2rem">About EON Coffee Shop</h2>
+          <p>Discover our story, our passion, and our commitment to exceptional coffee.</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="row">
+          <div class="col-lg-8 mx-auto">
+            <h2 class="section-title">Our Story</h2>
+            <p style="font-size:1.1rem; line-height:1.8; margin-bottom:30px;">
+              EON Coffee Shop was born from a simple dream: to create a space where coffee lovers 
+              could gather, relax, and enjoy the perfect cup of coffee. Founded in 2020, we have 
+              been dedicated to sourcing the finest coffee beans from around the world and crafting 
+              each cup with love and precision.
+            </p>
+            
+            <h3 class="text-accent mb-3" style="color:#ffb84d">Our Mission</h3>
+            <p style="font-size:1.1rem; line-height:1.8; margin-bottom:30px;">
+              We believe that great coffee brings people together. Our mission is to provide 
+              an exceptional coffee experience that creates lasting memories and builds community 
+              connections. Every cup we serve is a testament to our commitment to quality, 
+              sustainability, and customer satisfaction.
+            </p>
+
+            <h3 class="text-accent mb-3" style="color:#ffb84d">Our Values</h3>
+            <div class="row">
+              <div class="col-md-4 mb-4">
+                <div class="feature">
+                  <i class="fas fa-leaf fa-3x text-accent mb-3" style="color:#ffb84d"></i>
+                  <h4>Sustainability</h4>
+                  <p>We source our beans from sustainable farms and use eco-friendly practices in our operations.</p>
+                </div>
+              </div>
+              <div class="col-md-4 mb-4">
+                <div class="feature">
+                  <i class="fas fa-heart fa-3x text-accent mb-3" style="color:#ffb84d"></i>
+                  <h4>Community</h4>
+                  <p>We're more than just a coffee shop - we're a gathering place for our local community.</p>
+                </div>
+              </div>
+              <div class="col-md-4 mb-4">
+                <div class="feature">
+                  <i class="fas fa-star fa-3x text-accent mb-3" style="color:#ffb84d"></i>
+                  <h4>Quality</h4>
+                  <p>Every cup is crafted with the highest standards and attention to detail.</p>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="text-accent mb-3" style="color:#ffb84d">Meet Our Team</h3>
+            <p style="font-size:1.1rem; line-height:1.8; margin-bottom:30px;">
+              Our passionate team of baristas and coffee experts work tirelessly to ensure 
+              every visit to EON Coffee Shop is memorable. From our head barista who has 
+              perfected the art of latte art to our friendly staff who remember your 
+              favorite order, we're here to make your coffee experience exceptional.
+            </p>
+
+            <div class="cta">
+              <h3>Visit Us Today</h3>
+              <p>Come experience the EON Coffee Shop difference. We're located in the heart of the city, 
+                 ready to welcome you with open arms and a perfect cup of coffee.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact-section" class="d-none">
+      <div class="hero" style="height:220px; background-image: url('https://images.adsttc.com/media/images/632d/9d4a/422f/0701/6e1f/64ae/newsletter/paisagismo-em-cafeterias-10-projetos-que-integram-o-verde-a-arquitetura_2.jpg?1663933782'); background-size:cover; background-position:center;">
+        <div>
+          <h2 style="font-size:2rem">Let's Brew Up a Conversation</h2>
+          <p>We'd love to hear from you! Get in touch with us.</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="row">
+          <div class="col-lg-6 mb-4">
+            <div class="bg-dark-custom p-4 rounded" style="border-radius:12px; background:#262626; color:white;">
+              <h3 class="text-accent mb-4" style="color:#ffb84d">Get in Touch</h3>
+              
+              <div class="mb-3">
+                <i class="fas fa-envelope text-accent me-3"></i>
+                <span>Email: </span>
+                <a href="mailto:aaronmalana88@gmail.com" class="text-accent" style="color:#ffb84d">
+                  aaronmalana88@gmail.com
+                </a>
+              </div>
+              
+              <div class="mb-3">
+                <i class="fas fa-phone text-accent me-3"></i>
+                <span>Phone: +63 912 345 6789</span>
+              </div>
+              
+              <div class="mb-4">
+                <i class="fas fa-map-marker-alt text-accent me-3"></i>
+                <span>Location: Purok 3 Mamatid Cabuyao Laguna</span>
+              </div>
+
+              <div class="social-icons">
+                <h5 class="text-accent mb-3" style="color:#ffb84d">Follow Us</h5>
+                <a href="#" class="text-white me-3" style="font-size:1.5rem; color:white;">
+                  <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="text-white me-3" style="font-size:1.5rem; color:white;">
+                  <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="text-white me-3" style="font-size:1.5rem; color:white;">
+                  <i class="fab fa-twitter"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="bg-dark-custom p-4 rounded" style="border-radius:12px; background:#262626; color:white;">
+              <h3 class="text-accent mb-4" style="color:#ffb84d">Send Us a Message</h3>
+
+              <div id="contact-status"></div>
+
+              <form id="contact-form">
+                <div class="mb-3">
+                  <input type="text" name="name" placeholder="Your Name" class="form-control bg-dark border-secondary text-white" required style="border-radius:6px;">
+                </div>
+                
+                <div class="mb-3">
+                  <input type="email" name="email" placeholder="Your Email" class="form-control bg-dark border-secondary text-white" required style="border-radius:6px;">
+                </div>
+                
+                <div class="mb-3">
+                  <textarea name="message" placeholder="Your Message" rows="5" class="form-control bg-dark border-secondary text-white" required style="border-radius:6px;"></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-100" id="contact-submit">
+                  <i class="fas fa-paper-plane me-2"></i>
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3 class="text-accent text-center mb-4" style="color:#ffb84d">Find Us</h3>
+        <div class="rounded overflow-hidden" style="box-shadow: 0 0 15px rgba(255, 184, 77, 0.2)">
+          <iframe width="100%" height="350" frameborder="0" style="border:0"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3859.193805268935!2d120.98421961535478!3d14.599512980497826!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397c9c7e1f32cdb%3A0x88f2a21d890d8a8c!2sManila%2C%20Philippines!5e0!3m2!1sen!2sph!4v1691581592000!5m2!1sen!2sph"
+            allowfullscreen="" loading="lazy" title="EON Coffee Shop Location"></iframe>
+        </div>
+      </section>
+    </section>
+
+    <!-- FREE WALL -->
+    <section id="freewall-section" class="d-none">
+      <div class="hero" style="height:220px; background-image: none; background-color:#111;">
+        <div>
+          <h2 style="font-size:2rem">Free Wall</h2>
+          <p>Share your thoughts with the world! Leave a message and it will be displayed here.</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="bg-dark-custom p-4 rounded mb-5" style="border-radius:12px; background:#262626;">
+              <h3 class="text-accent mb-4" style="color:#ffb84d">Post Your Message</h3>
+              <p class="text-white-50 mb-4">Want to share your thoughts with the world? Leave a message and it will be displayed on our Free-wall!</p>
+
+              <div id="freewall-success" class="alert alert-success d-none">Message posted successfully!</div>
+
+              <form id="freewall-form">
+                <div class="mb-3">
+                  <label for="fw-name" class="form-label text-white">Your Name</label>
+                  <input id="fw-name" type="text" name="name" class="form-control bg-dark border-secondary text-white" required style="border-radius:6px;">
+                </div>
+                <div class="mb-3">
+                  <label for="fw-message" class="form-label text-white">Your Message</label>
+                  <textarea id="fw-message" name="message" rows="4" class="form-control bg-dark border-secondary text-white" required style="border-radius:6px;"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100" id="freewall-submit">
+                  <i class="fas fa-paper-plane me-2"></i>Post Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <h3 class="text-accent text-center mb-4" style="color:#ffb84d">All Messages</h3>
+            <div id="messages-container"></div>
+            <div id="messages-empty" class="text-center py-5 d-none">
+              <i class="fas fa-comments fa-3x text-accent mb-3" style="color:#ffb84d"></i>
+              <h4 class="text-accent" style="color:#ffb84d">No messages posted yet</h4>
+              <p class="text-white-50">Be the first to share your thoughts!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- NOT FOUND (used for invalid hash) -->
+    <section id="notfound-section" class="d-none">
+      <div class="hero" style="height:220px; background-image:none; background-color:#111;">
+        <div class="text-center p-4">
+          <h1 class="display-1 text-accent mb-4" style="color:#ffb84d">404</h1>
+          <h2 class="mb-4">Oops! Page Not Found</h2>
+          <p class="lead mb-5">The page you're looking for doesn't exist or has been moved.</p>
+          <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <button class="btn btn-primary btn-lg" id="nf-home"><i class="fas fa-home me-2"></i>Go Home</button>
+            <button class="btn btn-outline-primary btn-lg" id="nf-back"><i class="fas fa-arrow-left me-2"></i>Go Back</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2025 EON Coffee Shop | All Rights Reserved</p>
+  </footer>
+
+  <!-- AUTH MODAL (login/register) -->
+  <div id="auth-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close-btn" id="auth-close">&times;</button>
+      <h2 id="auth-title">Login</h2>
+      <p id="register-desc" class="register-description d-none">Create your account and join the EON Coffee community!</p>
+
+      <div id="auth-error" class="error-message d-none"></div>
+
+      <form id="auth-form">
+        <div class="form-group">
+          <label for="auth-username">Username:</label>
+          <input id="auth-username" name="username" type="text" required />
+        </div>
+
+        <div class="form-group">
+          <label for="auth-password">Password:</label>
+          <input id="auth-password" name="password" type="password" required />
+        </div>
+
+        <div id="register-fields" class="d-none">
+          <div class="form-group">
+            <label for="auth-email">Email:</label>
+            <input id="auth-email" name="email" type="email" />
+          </div>
+          <div class="form-group">
+            <label for="auth-fullname">Full Name:</label>
+            <input id="auth-fullname" name="full_name" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="auth-phone">Phone (Optional):</label>
+            <input id="auth-phone" name="phone" type="tel" />
+          </div>
+        </div>
+
+        <button id="auth-submit" class="submit-btn" type="submit">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ORDER MODAL -->
+  <div id="order-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close-btn" id="order-close">&times;</button>
+      <h2 id="order-title">Confirm Your Order</h2>
+      <div class="order-modal-content text-center">
+        <img id="order-img" class="order-item-image" src="" alt="">
+        <h3 id="order-name"></h3>
+        <p id="order-desc"></p>
+        <p class="order-price" id="order-price"></p>
+
+        <div class="quantity-selector">
+          <label>Quantity:</label>
+          <div class="quantity-controls">
+            <button id="qty-decrease" class="quantity-btn">-</button>
+            <span id="qty-display" class="quantity-display">1</span>
+            <button id="qty-increase" class="quantity-btn">+</button>
+          </div>
+        </div>
+
+        <p class="total-price" id="order-total">Total: ₱0.00</p>
+      </div>
+
+      <div class="modal-actions">
+        <button id="order-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="order-confirm" class="btn btn-primary">Confirm Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    (function () {
+      // -------------------------
+      // State
+      // -------------------------
+      const state = {
+        user: null,
+        categories: [],
+        menuItems: [],
+        selectedCategory: 'all',
+        loadingMenu: true,
+        selectedItem: null,
+        orderQuantity: 1,
+        authMode: 'login' // 'login' or 'register'
+      };
+
+      // Cached DOM
+      const navLinks = document.querySelectorAll('#main-nav .nav-link');
+      const sections = {
+        '/': document.getElementById('home-section'),
+        'menu': document.getElementById('menu-section'),
+        'about': document.getElementById('about-section'),
+        'contact': document.getElementById('contact-section'),
+        'free-wall': document.getElementById('freewall-section'),
+        'notfound': document.getElementById('notfound-section')
+      };
+      const authModal = document.getElementById('auth-modal');
+      const authForm = document.getElementById('auth-form');
+      const authTitle = document.getElementById('auth-title');
+      const registerDesc = document.getElementById('register-desc');
+      const registerFields = document.getElementById('register-fields');
+      const authError = document.getElementById('auth-error');
+      const authSubmitBtn = document.getElementById('auth-submit');
+
+      const orderModal = document.getElementById('order-modal');
+      const orderImg = document.getElementById('order-img');
+      const orderName = document.getElementById('order-name');
+      const orderDesc = document.getElementById('order-desc');
+      const orderPrice = document.getElementById('order-price');
+      const orderTotal = document.getElementById('order-total');
+      const qtyDisplay = document.getElementById('qty-display');
+
+      // Header actions
+      const authButtons = document.getElementById('auth-buttons');
+      const userSection = document.getElementById('user-section');
+      const welcomeText = document.getElementById('welcome-text');
+      const logoutBtn = document.getElementById('logout-btn');
+
+      // Menu DOM
+      const menuCategoriesEl = document.getElementById('menu-categories');
+      const menuGridEl = document.getElementById('menu-grid');
+      const menuLoadingEl = document.getElementById('menu-loading');
+      const menuEmptyEl = document.getElementById('menu-empty');
+      const retryMenuBtn = document.getElementById('retry-menu');
+
+      // Contact DOM
+      const contactForm = document.getElementById('contact-form');
+      const contactStatus = document.getElementById('contact-status');
+      const contactSubmitBtn = document.getElementById('contact-submit');
+
+      // Freewall DOM
+      const freewallForm = document.getElementById('freewall-form');
+      const freewallSuccess = document.getElementById('freewall-success');
+      const messagesContainer = document.getElementById('messages-container');
+      const messagesEmpty = document.getElementById('messages-empty');
+
+      // Not found buttons
+      document.getElementById('nf-home').addEventListener('click', () => navigateTo('/'));
+      document.getElementById('nf-back').addEventListener('click', () => history.back());
+
+      // -------------------------
+      // Routing
+      // -------------------------
+      function getRouteFromHash() {
+        const hash = location.hash.replace(/^#\/?/, '');
+        if (!hash) return '/';
+        return hash;
+      }
+
+      function showSection(route) {
+        // hide all
+        Object.values(sections).forEach(s => s.classList.add('d-none'));
+        // remove active from nav
+        navLinks.forEach(a => a.classList.remove('active'));
+
+        if (route === '/' || route === '') {
+          sections['/'].classList.remove('d-none');
+          setNavActive('/');
+        } else if (sections[route]) {
+          sections[route].classList.remove('d-none');
+          setNavActive(route);
+        } else {
+          // not found
+          sections['notfound'].classList.remove('d-none');
+          setNavActive(null);
+        }
+
+        // lazy-load menu when route = menu
+        if (route === 'menu') {
+          if (state.menuItems.length === 0) fetchMenuData();
+        }
+
+        // load messages when free-wall
+        if (route === 'free-wall') {
+          fetchMessages();
+        }
+      }
+
+      function setNavActive(route) {
+        navLinks.forEach(a => {
+          const r = a.getAttribute('data-route') === '/' ? '/' : a.getAttribute('data-route');
+          if (r === route) a.classList.add('active');
+          else a.classList.remove('active');
+        });
+      }
+
+      function navigateTo(route) {
+        if (route === '/') location.hash = '/';
+        else location.hash = '/' + route;
+      }
+
+      window.addEventListener('hashchange', () => {
+        const route = getRouteFromHash();
+        showSection(route);
+      });
+
+      // initial route
+      document.addEventListener('DOMContentLoaded', () => {
+        // attach click handlers for nav links to support single-page behaviour for elements like CTA
+        document.querySelectorAll('[data-route]').forEach(el => {
+          el.addEventListener('click', (ev) => {
+            const r = el.getAttribute('data-route');
+            navigateTo(r);
+          });
+        });
+
+        const initial = getRouteFromHash();
+        showSection(initial === '' ? '/' : initial);
+
+        // check auth state
+        checkAuthStatus();
+
+        // attach UI handlers
+        attachUI();
+      });
+
+      // -------------------------
+      // AUTH
+      // -------------------------
+      document.getElementById('open-login').addEventListener('click', () => openAuthModal('login'));
+      document.getElementById('open-register').addEventListener('click', () => openAuthModal('register'));
+      document.getElementById('auth-close').addEventListener('click', closeAuthModal);
+
+      function openAuthModal(mode = 'login') {
+        state.authMode = mode;
+        authModal.classList.add('show');
+        authModal.setAttribute('aria-hidden', 'false');
+        authError.classList.add('d-none');
+        authForm.reset();
+
+        if (mode === 'login') {
+          authTitle.textContent = 'Login';
+          authSubmitBtn.textContent = 'Login';
+          registerDesc.classList.add('d-none');
+          registerFields.classList.add('d-none');
+        } else {
+          authTitle.textContent = 'Register';
+          authSubmitBtn.textContent = 'Register';
+          registerDesc.classList.remove('d-none');
+          registerFields.classList.remove('d-none');
+        }
+      }
+
+      function closeAuthModal() {
+        authModal.classList.remove('show');
+        authModal.setAttribute('aria-hidden', 'true');
+      }
+
+      authForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        authError.classList.add('d-none');
+        authSubmitBtn.disabled = true;
+        authSubmitBtn.textContent = (state.authMode === 'login' ? 'Processing...' : 'Processing...');
+
+        const form = new FormData(authForm);
+        form.append('action', state.authMode);
+
+        try {
+          const res = await fetch('/api/auth.php', {
+            method: 'POST',
+            body: form
+          });
+          const data = await res.json();
+
+          if (data.success) {
+            handleAuthSuccess(data.user);
+            closeAuthModal();
+          } else {
+            authError.textContent = data.error || 'An error occurred';
+            authError.classList.remove('d-none');
+          }
+        } catch (err) {
+          authError.textContent = 'Network error. Please try again.';
+          authError.classList.remove('d-none');
+        } finally {
+          authSubmitBtn.disabled = false;
+          authSubmitBtn.textContent = (state.authMode === 'login' ? 'Login' : 'Register');
+        }
+      });
+
+      async function checkAuthStatus() {
+        try {
+          const res = await fetch('/api/auth.php?action=check');
+          const data = await res.json();
+          if (data.authenticated) {
+            handleAuthSuccess(data.user, true);
+          } else {
+            setUnauthenticated();
+          }
+        } catch (err) {
+          // ignore
+          setUnauthenticated();
+        }
+      }
+
+      function handleAuthSuccess(user, silent = false) {
+        state.user = user;
+        welcomeText.textContent = 'Welcome, ' + (user.username || user.full_name || 'User');
+        authButtons.classList.add('d-none');
+        userSection.classList.remove('d-none');
+        if (!silent) alert('Logged in successfully!');
+      }
+
+      document.getElementById('logout-btn').addEventListener('click', async () => {
+        try {
+          const fd = new FormData();
+          fd.append('action', 'logout');
+          await fetch('/api/auth.php', { method: 'POST', body: fd });
+        } catch (err) {
+          console.error('Logout error', err);
+        } finally {
+          setUnauthenticated();
+        }
+      });
+
+      function setUnauthenticated() {
+        state.user = null;
+        authButtons.classList.remove('d-none');
+        userSection.classList.add('d-none');
+        welcomeText.textContent = '';
+      }
+
+      // -------------------------
+      // MENU
+      // -------------------------
+      async function fetchMenuData() {
+        state.loadingMenu = true;
+        menuLoadingEl.classList.remove('d-none');
+        menuGridEl.innerHTML = '';
+        menuEmptyEl.classList.add('d-none');
+
+        try {
+          // fetch categories then items
+          const catsRes = await fetch('/api/menu.php?action=categories');
+          const catsData = await catsRes.json();
+          if (catsData.success) {
+            state.categories = [{ id: 'all', name: 'All Items', icon: 'fas fa-coffee' }, ...catsData.categories];
+          } else {
+            // fallback categories
+            state.categories = [
+              { id: 'all', name: 'All Items', icon: 'fas fa-coffee' },
+              { id: 1, name: 'Hot Drinks', icon: 'fas fa-mug-hot' },
+              { id: 2, name: 'Cold Drinks', icon: 'fas fa-ice-cube' },
+              { id: 3, name: 'Pastries', icon: 'fas fa-birthday-cake' }
+            ];
+          }
+
+          const itemsRes = await fetch('/api/menu.php?action=list');
+          const itemsData = await itemsRes.json();
+
+          if (itemsData.success) {
+            state.menuItems = itemsData.items;
+          } else {
+            // fallback items: (kept concise: partial set)
+            state.menuItems = [
+              { id:1, name:'Espresso', description:'Rich, full-bodied espresso', price:180.00, category_id:1, image_url:'https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?fm=jpg&q=60&w=3000' },
+              { id:7, name:'Cold Brew', description:'Smooth cold brew', price:210.00, category_id:2, image_url:'https://media.istockphoto.com/id/1209718260/photo/cold-brew-coffee-with-milk-and-ice-cubes-in-glass.jpg' },
+              { id:13, name:'Croissant', description:'Buttery croissant', price:90.00, category_id:3, image_url:'https://images.pexels.com/photos/3892469/pexels-photo-3892469.jpeg' }
+            ];
+          }
+        } catch (err) {
+          console.error('Failed to fetch menu', err);
+          // fallback minimal
+          state.categories = [
+            { id: 'all', name: 'All Items', icon: 'fas fa-coffee' },
+            { id: 1, name: 'Hot Drinks', icon: 'fas fa-mug-hot' },
+            { id: 2, name: 'Cold Drinks', icon: 'fas fa-ice-cube' },
+            { id: 3, name: 'Pastries', icon: 'fas fa-birthday-cake' }
+          ];
+          state.menuItems = [
+            { id:1, name:'Espresso', description:'Rich, full-bodied espresso', price:180.00, category_id:1, image_url:'https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?fm=jpg&q=60&w=3000' }
+          ];
+        } finally {
+          state.loadingMenu = false;
+          renderMenu();
+        }
+      }
+
+      function renderMenu() {
+        menuLoadingEl.classList.add('d-none');
+        // render categories
+        menuCategoriesEl.innerHTML = '';
+        state.categories.forEach(cat => {
+          const btn = document.createElement('button');
+          btn.className = 'btn ' + (state.selectedCategory == cat.id ? 'btn-primary' : 'btn-outline-primary');
+          btn.style.borderRadius = '20px';
+          btn.style.padding = '10px 20px';
+          btn.style.display = 'flex';
+          btn.style.alignItems = 'center';
+          btn.style.gap = '8px';
+          btn.innerHTML = `<i class="${cat.icon}"></i>&nbsp; ${cat.name}`;
+          btn.addEventListener('click', () => {
+            state.selectedCategory = cat.id;
+            renderMenu();
+          });
+          menuCategoriesEl.appendChild(btn);
+        });
+
+        // filter items
+        const filtered = (state.selectedCategory === 'all') ? state.menuItems : state.menuItems.filter(i => i.category_id == state.selectedCategory);
+
+        if (filtered.length === 0) {
+          menuEmptyEl.classList.remove('d-none');
+          menuGridEl.innerHTML = '';
+          return;
+        } else {
+          menuEmptyEl.classList.add('d-none');
+        }
+
+        // render grid
+        menuGridEl.innerHTML = '';
+        filtered.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'menu-item';
+          div.innerHTML = `
+            <img src="${item.image_url}" alt="${escapeHtml(item.name)}" class="menu-item-image" onerror="this.style.display='none'">
+            <div class="menu-item-content">
+              <h3 class="menu-item-name">${escapeHtml(item.name)}</h3>
+              <p class="menu-item-description">${escapeHtml(item.description || '')}</p>
+              <div class="menu-item-footer">
+                <p class="menu-item-price">₱${Number(item.price).toFixed(2)}</p>
+                <button class="btn order-btn">Order Now</button>
+              </div>
+            </div>
+          `;
+          const btn = div.querySelector('.order-btn');
+          btn.addEventListener('click', () => openOrderModal(item));
+          menuGridEl.appendChild(div);
+        });
+      }
+
+      retryMenuBtn && retryMenuBtn.addEventListener('click', fetchMenuData);
+
+      // -------------------------
+      // ORDER
+      // -------------------------
+      function openOrderModal(item) {
+        state.selectedItem = item;
+        state.orderQuantity = 1;
+        orderImg.src = item.image_url || '';
+        orderName.textContent = item.name;
+        orderDesc.textContent = item.description || '';
+        orderPrice.textContent = '₱' + Number(item.price).toFixed(2);
+        qtyDisplay.textContent = state.orderQuantity;
+        updateOrderTotal();
+        orderModal.classList.add('show');
+        orderModal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeOrderModal() {
+        orderModal.classList.remove('show');
+        orderModal.setAttribute('aria-hidden', 'true');
+      }
+
+      document.getElementById('order-close').addEventListener('click', closeOrderModal);
+      document.getElementById('order-cancel').addEventListener('click', closeOrderModal);
+
+      document.getElementById('qty-decrease').addEventListener('click', () => {
+        state.orderQuantity = Math.max(1, state.orderQuantity - 1);
+        qtyDisplay.textContent = state.orderQuantity;
+        updateOrderTotal();
+      });
+      document.getElementById('qty-increase').addEventListener('click', () => {
+        state.orderQuantity++;
+        qtyDisplay.textContent = state.orderQuantity;
+        updateOrderTotal();
+      });
+
+      function updateOrderTotal() {
+        const price = Number(state.selectedItem?.price || 0);
+        const total = (price * state.orderQuantity).toFixed(2);
+        orderTotal.textContent = 'Total: ₱' + total;
+      }
+
+      document.getElementById('order-confirm').addEventListener('click', handleOrderConfirm);
+
+      async function handleOrderConfirm() {
+        if (!state.selectedItem) return alert('No item selected.');
+        try {
+          const fd = new FormData();
+          fd.append('action', 'create');
+          fd.append('items', JSON.stringify([{ id: state.selectedItem.id, quantity: state.orderQuantity }]));
+          const res = await fetch('/api/orders.php', { method: 'POST', body: fd });
+          const data = await res.json();
+          if (data.success) {
+            closeOrderModal();
+            state.selectedItem = null;
+            alert('Order placed successfully!');
+          } else {
+            alert('Order failed: ' + (data.error || 'Unknown error'));
+          }
+        } catch (err) {
+          alert('Order failed: Network error');
+        }
+      }
+
+      // -------------------------
+      // CONTACT FORM
+      // -------------------------
+      contactForm && contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        contactSubmitBtn.disabled = true;
+        contactSubmitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span> Sending...';
+        const form = new FormData(contactForm);
+        form.append('action', 'contact');
+        form.append('subject', 'Contact Form Submission');
+
+        try {
+          const res = await fetch('/api/messages.php', { method: 'POST', body: form });
+          const data = await res.json();
+          if (data.success) {
+            contactStatus.innerHTML = `<div class="alert alert-success"><i class="fas fa-check-circle me-2"></i>Thank you for reaching out to us! We'll get back to you shortly.</div>`;
+            contactForm.reset();
+          } else {
+            contactStatus.innerHTML = `<div class="alert alert-danger"><i class="fas fa-exclamation-circle me-2"></i>Sorry, there was an error sending your message. Please try again.</div>`;
+          }
+        } catch (err) {
+          contactStatus.innerHTML = `<div class="alert alert-danger"><i class="fas fa-exclamation-circle me-2"></i>Network error. Please try again.</div>`;
+        } finally {
+          contactSubmitBtn.disabled = false;
+          contactSubmitBtn.innerHTML = '<i class="fas fa-paper-plane me-2"></i> Send Message';
+          setTimeout(() => { contactStatus.innerHTML = ''; }, 5000);
+        }
+      });
+
+      // -------------------------
+      // FREE WALL
+      // -------------------------
+      async function fetchMessages() {
+        messagesContainer.innerHTML = '';
+        messagesEmpty.classList.add('d-none');
+        try {
+          const res = await fetch('/api/messages.php?action=freewall');
+          const data = await res.json();
+          if (data.success && Array.isArray(data.messages) && data.messages.length > 0) {
+            renderMessages(data.messages);
+          } else {
+            messagesEmpty.classList.remove('d-none');
+          }
+        } catch (err) {
+          console.error('Failed to fetch messages', err);
+          messagesEmpty.classList.remove('d-none');
+        }
+      }
+
+      function renderMessages(messages) {
+        messagesContainer.innerHTML = '';
+        messagesEmpty.classList.add('d-none');
+
+        messages.forEach(msg => {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'mb-3';
+          const username = msg.username || msg.full_name || 'Anonymous';
+          const created = formatDate(msg.created_at);
+          wrapper.innerHTML = `
+            <div class="p-3 rounded text-white" style="background-color:#ff8c00; border-radius:8px; box-shadow:0 4px 6px rgba(0,0,0,0.2);">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <strong>${escapeHtml(username)}</strong>
+                <small style="font-size:.8rem">${escapeHtml(created)}</small>
+              </div>
+              <p class="mb-0" style="white-space:pre-wrap">${escapeHtml(msg.message)}</p>
+            </div>
+          `;
+          messagesContainer.appendChild(wrapper);
+        });
+      }
+
+      freewallForm && freewallForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('fw-name').value.trim();
+        const message = document.getElementById('fw-message').value.trim();
+        if (!name || !message) return alert('Please fill in both fields.');
+        const btn = document.getElementById('freewall-submit');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span> Posting...';
+
+        try {
+          const fd = new FormData();
+          fd.append('action', 'freewall');
+          fd.append('message', message);
+          // If you want to send name to backend, include it (React code didn't send name though)
+          const res = await fetch('/api/messages.php', { method: 'POST', body: fd });
+          const data = await res.json();
+          if (data.success) {
+            freewallForm.reset();
+            freewallSuccess.classList.remove('d-none');
+            setTimeout(() => freewallSuccess.classList.add('d-none'), 3000);
+            fetchMessages();
+          } else {
+            alert('Failed to post message: ' + (data.error || 'Unknown error'));
+          }
+        } catch (err) {
+          alert('Network error. Please try again.');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>Post Message';
+        }
+      });
+
+      // -------------------------
+      // UTIL
+      // -------------------------
+      function escapeHtml(text) {
+        if (typeof text !== 'string') return text;
+        return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
+      }
+
+      function formatDate(ts) {
+        if (!ts) return '';
+        const d = new Date(ts);
+        if (isNaN(d)) return ts;
+        return d.toLocaleString('en-US', { year:'numeric', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit' });
+      }
+
+      // Attach a few UI listeners
+      function attachUI() {
+        // close modal by overlay click
+        document.querySelectorAll('.modal-overlay').forEach(mod => {
+          mod.addEventListener('click', (e) => {
+            if (e.target === mod) mod.classList.remove('show');
+          });
+        });
+
+        // CTA order now
+        document.getElementById('cta-order-now').addEventListener('click', () => navigateTo('menu'));
+
+        // Not all nav anchors use data-route; ensure clicks navigate SPA-style
+        document.querySelectorAll('#main-nav a').forEach(a => {
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            const route = a.getAttribute('data-route') === '/' ? '/' : a.getAttribute('data-route');
+            if (route === '/') navigateTo('/');
+            else navigateTo(route);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
